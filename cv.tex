@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[english]{babel}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{gray}{HTML}{666666}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\usepackage[none]{hyphenat}
+\raggedright
+
+% Defines all lists in the document in a set way
+\setlist[itemize]{before=\raggedright,leftmargin=1.1em,itemsep=2pt,topsep=3pt,parsep=0pt,label={\textbullet}}
+
+% These commands define the styling of all subtitles and entries in a set way
+
+% Right column \rsection{Title}
+\newcommand{\rsection}[1]{%
+  \vspace{1.6em}%
+  {\bfseries\small\MakeUppercase{#1}}\par
+  \vspace{0.35em}\rule{\linewidth}{0.5pt}\par\vspace{0.7em}%
+}
+
+% \entry{title}{organisation}{time and place}
+\newcommand{\entry}[3]{%
+  {\bfseries\small #1, #2}\par
+  {\footnotesize\color{gray} #3}\par\vspace{0.8em}%
+}
+
+% Left column \lsection{Title}
+\newcommand{\lsection}[1]{%
+  \vspace{1.5em}%
+  {\bfseries\small\MakeUppercase{#1}}\par
+  \vspace{0.35em}\rule{\linewidth}{0.5pt}\par\vspace{0.5em}%
+}
+
+% \field{label}{value}
+\newcommand{\field}[2]{{\bfseries\scriptsize #1}\par{\small #2}\par\vspace{0.35em}}
+
+% Photo placeholder: uses photo.jpg/photo.png if present, otherwise an empty frame.
+\newlength{\photow}\setlength{\photow}{4.6cm}
+\newcommand{\photoslot}{%
+  \IfFileExists{photo.jpg}{%
+    \includegraphics[width=\photow,height=\photow,keepaspectratio]{photo.jpg}%
+  }{\IfFileExists{photo.png}{%
+    \includegraphics[width=\photow,height=\photow,keepaspectratio]{photo.png}%
+  }{%
+    \fbox{\parbox[c][\dimexpr\photow-2\fboxsep-2\fboxrule\relax][c]{\dimexpr\photow-2\fboxsep-2\fboxrule\relax}{%
+      \centering\small\color{gray} Photo}}%
+  }}%
+}
+
+\begin{document}
+
+% Vertical divider between two columns
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=0.5pt]
+    ([xshift=7.4cm,yshift=-1.5cm]current page.north west) --
+    ([xshift=7.4cm,yshift=2.3cm]current page.south west);
+\end{tikzpicture}
+
+\noindent
+% Left column
+\begin{minipage}[t]{4.6cm}
+  \vspace{0pt}
+  \photoslot
+
+  \lsection{Contact}
+  \field{Email}{\href{mailto:iiris05jaakkola@gmail.com}{iiris05jaakkola@gmail.com}}
+  \field{Location}{Helsinki, Finland}
+  \field{LinkedIn}{\href{https://www.linkedin.com/in/iiris-jaakkola}{linkedin.com/in/iiris-jaakkola}}
+  
+% \href shows email and LinkedIn as clickable links
+
+  \lsection{Top Skills}
+  {\small Customer service\par\vspace{0.2em}Military Leadership\par\vspace{0.2em}AI Fluency\par}
+
+  \lsection{Languages}
+  \field{English}{Full Professional proficiency}
+  \field{Finnish}{Native or Bilingual proficiency}
+  \field{Swedish}{Limited Working proficiency}
+
+  \lsection{Certifications}
+  {\small\raggedright Certificate of completion: AI Fluency for students\newline (Anthropic Academy)\par}
+\end{minipage}%
+\hspace{2.0cm}%
+\begin{minipage}[t]{11.4cm}     % Right column
+  \vspace{0pt}
+  {\fontsize{22}{26}\selectfont\bfseries Iiris Jaakkola}\par
+  \vspace{0.35em}\rule{\linewidth}{1.1pt}\par\vspace{0.5em}
+  {\small BSc Computer Science student at the University of Helsinki}\par
+
+  \rsection{Experience}
+
+  \entry{Retail Sales Assistant}{Eezy Oyj}{January 2024 -- Present \textperiodcentered\ Helsinki Metropolitan Area}
+  \begin{itemize}\small
+    \item Working across 30+ store locations has strengthened my ability to adapt quickly and prioritise tasks in a fast-paced environment.
+    \item The most valuable skill I've developed in this role is integrating fast into new teams, often joining an unfamiliar setting for just a single shift.
+  \end{itemize}
+
+  \vspace{1.2em}
+  \entry{Military Service}{Finnish Defence Forces}{July 2025 -- June 2026}
+  \begin{itemize}\small
+    \item Volunteered for military service. Led a section of new conscripts and later helped train an NCO course (AUK) intake.
+    \item My first leadership role taught me how to earn trust, communicate clearly between levels of a strictly hierarchical organisation, and balance authority with approachability.
+  \end{itemize}
+
+  \vspace{1.2em}
+  \entry{Cashier}{HOK-Elanto}{June 2023 -- July 2023}
+  \vspace{-0.5em}
+  
+  \rsection{Education}
+  
+  \entry{Bachelor of Science, Computer Science}{University of Helsinki}{2026 -- Present}
+  \vspace{0.5em}
+  \entry{Finnish Matriculation Examination}{Sibelius-lukio}{2021 -- 2024}
+  
+\end{minipage}
+
+\end{document}
